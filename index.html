@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nandha Kishore G — Resume</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0F2D52;
+    --blue: #1A5FA8;
+    --sky: #3B8FD4;
+    --ice: #E8F3FB;
+    --teal: #0E7A6E;
+    --teal-light: #E0F5F2;
+    --white: #FFFFFF;
+    --off-white: #F7F9FC;
+    --gray-100: #EEF1F6;
+    --gray-300: #C4CDD8;
+    --gray-500: #7A8799;
+    --gray-700: #3D4A5C;
+    --gray-900: #1A2230;
+    --accent: #E85D26;
+    --accent-light: #FDF0EB;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #EEF1F6;
+    color: var(--gray-900);
+    min-height: 100vh;
+    padding: 2rem 1rem;
+  }
+
+  .page {
+    max-width: 900px;
+    margin: 0 auto;
+    background: var(--white);
+    box-shadow: 0 4px 32px rgba(15,45,82,0.10);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  /* HEADER */
+  .header {
+    background: var(--navy);
+    padding: 2.8rem 3rem 2.2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    right: -60px; top: -60px;
+    width: 280px; height: 280px;
+    border-radius: 50%;
+    background: rgba(59,143,212,0.13);
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    right: 80px; bottom: -80px;
+    width: 180px; height: 180px;
+    border-radius: 50%;
+    background: rgba(59,143,212,0.08);
+  }
+  .header-inner { position: relative; z-index: 1; }
+  .name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 2.6rem;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: -0.5px;
+    line-height: 1.1;
+  }
+  .title-tag {
+    display: inline-block;
+    margin-top: 0.6rem;
+    background: rgba(59,143,212,0.25);
+    color: #A8D4F5;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    padding: 4px 14px;
+    border-radius: 20px;
+    border: 1px solid rgba(168,212,245,0.3);
+  }
+  .summary-header {
+    margin-top: 1.2rem;
+    color: rgba(255,255,255,0.8);
+    font-size: 0.95rem;
+    line-height: 1.65;
+    max-width: 640px;
+  }
+  .contact-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.2rem;
+    margin-top: 1.6rem;
+  }
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: rgba(255,255,255,0.75);
+    font-size: 0.83rem;
+    text-decoration: none;
+  }
+  .contact-item svg { flex-shrink: 0; opacity: 0.7; }
+  .contact-item:hover { color: #A8D4F5; }
+
+  /* LAYOUT */
+  .body { display: grid; grid-template-columns: 1fr 300px; gap: 0; }
+
+  .main { padding: 2.2rem 2.4rem; border-right: 1px solid var(--gray-100); }
+  .sidebar { padding: 2.2rem 1.8rem; background: var(--off-white); }
+
+  /* SECTION */
+  .section { margin-bottom: 2.2rem; }
+  .section-label {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    color: var(--sky);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--gray-100);
+  }
+
+  /* EXPERIENCE */
+  .exp-item { margin-bottom: 1.8rem; }
+  .exp-item:last-child { margin-bottom: 0; }
+  .exp-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 0.15rem;
+  }
+  .exp-company {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--navy);
+  }
+  .exp-period {
+    font-size: 0.78rem;
+    color: var(--gray-500);
+    white-space: nowrap;
+    margin-top: 3px;
+    background: var(--gray-100);
+    padding: 2px 10px;
+    border-radius: 10px;
+  }
+  .exp-role {
+    font-size: 0.83rem;
+    font-weight: 500;
+    color: var(--sky);
+    margin-bottom: 0.7rem;
+  }
+
+  .project-block { margin-bottom: 1.1rem; }
+  .project-name {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--gray-700);
+    margin-bottom: 2px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .industry-tag {
+    font-size: 0.7rem;
+    font-weight: 500;
+    color: var(--teal);
+    background: var(--teal-light);
+    padding: 2px 8px;
+    border-radius: 10px;
+  }
+  .project-stack {
+    font-size: 0.73rem;
+    color: var(--gray-500);
+    margin-bottom: 0.5rem;
+    font-style: italic;
+  }
+  .bullets { list-style: none; padding: 0; }
+  .bullets li {
+    font-size: 0.84rem;
+    color: var(--gray-700);
+    line-height: 1.55;
+    padding: 2px 0 2px 14px;
+    position: relative;
+  }
+  .bullets li::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 10px;
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--sky);
+  }
+
+  .divider {
+    border: none;
+    border-top: 1px dashed var(--gray-300);
+    margin: 1.4rem 0;
+  }
+
+  /* SIDEBAR */
+  .skill-section { margin-bottom: 1.8rem; }
+  .skill-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: var(--sky);
+    text-transform: uppercase;
+    margin-bottom: 0.7rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .skill-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--gray-300);
+  }
+
+  .skill-group { margin-bottom: 0.9rem; }
+  .skill-group-name {
+    font-size: 0.73rem;
+    font-weight: 600;
+    color: var(--gray-500);
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    margin-bottom: 0.35rem;
+  }
+  .tags { display: flex; flex-wrap: wrap; gap: 5px; }
+  .tag {
+    font-size: 0.76rem;
+    font-weight: 500;
+    padding: 3px 10px;
+    border-radius: 12px;
+    border: 1px solid var(--gray-300);
+    color: var(--gray-700);
+    background: var(--white);
+  }
+  .tag.primary {
+    background: var(--ice);
+    border-color: #A8D4F5;
+    color: var(--blue);
+  }
+  .tag.accent {
+    background: var(--accent-light);
+    border-color: #F5C0A4;
+    color: var(--accent);
+  }
+
+  /* EDUCATION */
+  .edu-item { margin-bottom: 0.9rem; }
+  .edu-degree {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--gray-700);
+  }
+  .edu-inst {
+    font-size: 0.78rem;
+    color: var(--gray-500);
+  }
+  .edu-year {
+    font-size: 0.73rem;
+    color: var(--sky);
+    font-weight: 500;
+  }
+
+  /* TOOLS */
+  .tool-pills { display: flex; flex-direction: column; gap: 6px; }
+  .tool-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.8rem;
+    color: var(--gray-700);
+  }
+  .tool-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--sky);
+    flex-shrink: 0;
+  }
+
+  /* HIGHLIGHT STRIP */
+  .highlight-strip {
+    background: linear-gradient(135deg, var(--navy) 0%, #163D6E 100%);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    padding: 1.2rem 2.4rem;
+    gap: 1rem;
+  }
+  .hl-item { text-align: center; }
+  .hl-number {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #A8D4F5;
+    line-height: 1;
+  }
+  .hl-label {
+    font-size: 0.72rem;
+    color: rgba(255,255,255,0.55);
+    margin-top: 3px;
+    letter-spacing: 0.05em;
+  }
+
+  @media print {
+    body { background: white; padding: 0; }
+    .page { box-shadow: none; border-radius: 0; max-width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-inner">
+      <div class="name">Nandha Kishore G</div>
+      <div class="title-tag">React Native Developer · Mobile Apps · AWS</div>
+      <p class="summary-header">React Native developer with 3+ years shipping production mobile apps across fitness, events, food delivery, and social content platforms. Comfortable with full mobile delivery cycles — from sprint planning through AWS media pipelines — in cross-functional Agile teams.</p>
+      <div class="contact-row">
+        <a class="contact-item" href="tel:9363902675">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2A19.79 19.79 0 013.1 5.18 2 2 0 015.07 3h3a2 2 0 012 1.72c.13 1 .4 1.97.71 2.9a2 2 0 01-.45 2.11L9.09 11a16 16 0 006.91 6.91l1.27-1.27a2 2 0 012.11-.45c.93.31 1.9.58 2.9.71A2 2 0 0122 16.92z"/></svg>
+          9363902675
+        </a>
+        <a class="contact-item" href="mailto:gnandhakishore14@gmail.com">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 7L2 7"/></svg>
+          gnandhakishore14@gmail.com
+        </a>
+        <a class="contact-item" href="https://linkedin.com/in/nandhakishoreg" target="_blank">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="2"/><path d="M6 9v9M6 6v.01M10 9v9m0-6a3 3 0 016 0v6"/></svg>
+          linkedin.com/in/nandhakishoreg
+        </a>
+        <a class="contact-item" href="https://nandhakishore-g.github.io/MyPortfolio/" target="_blank">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
+          Portfolio
+        </a>
+        <a class="contact-item" href="http://nandhakishoreg-portfoliosite.s3-website-ap-southeast-2.amazonaws.com/" target="_blank">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          AWS S3 Site
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- HIGHLIGHT STRIP -->
+  <div class="highlight-strip">
+    <div class="hl-item">
+      <div class="hl-number">3+</div>
+      <div class="hl-label">Years Experience</div>
+    </div>
+    <div class="hl-item">
+      <div class="hl-number">5</div>
+      <div class="hl-label">Apps Shipped</div>
+    </div>
+    <div class="hl-item">
+      <div class="hl-number">3</div>
+      <div class="hl-label">Companies</div>
+    </div>
+  </div>
+
+  <div class="body">
+
+    <!-- MAIN -->
+    <div class="main">
+
+      <div class="section">
+        <div class="section-label">Experience</div>
+
+        <!-- Zenitus -->
+        <div class="exp-item">
+          <div class="exp-header">
+            <div class="exp-company">Zenitus Technologies Pvt. Ltd.</div>
+            <div class="exp-period">Sep 2021 – 2022</div>
+          </div>
+          <div class="exp-role">Mobile Developer</div>
+          <div class="project-block">
+            <div class="project-name">Zenzome <span class="industry-tag">Social Content · iOS</span></div>
+            <div class="project-stack">iOS · AWS S3 · AWS Lambda · Elastic Transcoder</div>
+            <ul class="bullets">
+              <li>Built a content-sharing iOS app with image/video posting, user collaboration, and in-app chat</li>
+              <li>Implemented Reels-style video feed for short-form content discovery</li>
+              <li>Integrated in-app coin reward and purchase system for user engagement</li>
+              <li>Built video transcoding pipeline using AWS Lambda + Elastic Transcoder triggered by S3 uploads, handling format, resolution, and bitrate conversions</li>
+            </ul>
+          </div>
+        </div>
+
+        <hr class="divider">
+
+        <!-- SpiderGems -->
+        <div class="exp-item">
+          <div class="exp-header">
+            <div class="exp-company">SpiderGems SoftLabs Pvt. Ltd.</div>
+            <div class="exp-period">Dec 2020 – Aug 2021</div>
+          </div>
+          <div class="exp-role">UI Developer (Flutter)</div>
+          <div class="project-block">
+            <div class="project-name">Foodigo <span class="industry-tag">Food Delivery</span></div>
+            <div class="project-stack">Flutter · Dart · Razorpay · Geolocation APIs</div>
+            <ul class="bullets">
+              <li>Built geo-location food ordering app enabling orders from multiple restaurants in a single checkout</li>
+              <li>Developed separate portals for users and delivery executives for real-time order tracking</li>
+              <li>Integrated Razorpay for seamless in-app payment processing</li>
+            </ul>
+          </div>
+        </div>
+
+        <hr class="divider">
+
+        <!-- SmaatApps -->
+        <div class="exp-item">
+          <div class="exp-header">
+            <div class="exp-company">SmaatApps & Technologies Pvt. Ltd.</div>
+            <div class="exp-period">May 2016 – Oct 2017</div>
+          </div>
+          <div class="exp-role">UI Developer</div>
+
+          <div class="project-block">
+            <div class="project-name">LubbDubb <span class="industry-tag">Fitness</span></div>
+            <div class="project-stack">React Native · JavaScript · Push Notifications · Payment Integration</div>
+            <ul class="bullets">
+              <li>Built location-aware app for discovering and booking instructor-led fitness classes (TRX, Dance, Zumba)</li>
+              <li>Implemented in-app payments and push notifications for class reminders and confirmations</li>
+            </ul>
+          </div>
+
+          <div class="project-block" style="margin-top: 0.9rem;">
+            <div class="project-name">EzInvite <span class="industry-tag">Events</span></div>
+            <div class="project-stack">React Native · JavaScript · OTP Auth · Walmart API</div>
+            <ul class="bullets">
+              <li>Created event invitation app with OTP login and Walmart gift card integration</li>
+              <li>Built in-app notification and reminder system for event updates sent to all registered users</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+
+      <!-- Core Skills -->
+      <div class="skill-section">
+        <div class="skill-label">Core Skills</div>
+        <div class="skill-group">
+          <div class="skill-group-name">Frameworks</div>
+          <div class="tags">
+            <span class="tag primary">React Native</span>
+            <span class="tag primary">Flutter</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-group-name">Languages</div>
+          <div class="tags">
+            <span class="tag primary">JavaScript ES6+</span>
+            <span class="tag">Dart</span>
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+            <span class="tag">Node.js</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-group-name">Mobile Tools</div>
+          <div class="tags">
+            <span class="tag">Expo Go</span>
+            <span class="tag">Expo Orbit</span>
+            <span class="tag">iOS</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-group-name">Cloud & APIs</div>
+          <div class="tags">
+            <span class="tag accent">AWS S3</span>
+            <span class="tag accent">AWS Lambda</span>
+            <span class="tag">REST API</span>
+            <span class="tag">Razorpay</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-group-name">Databases</div>
+          <div class="tags">
+            <span class="tag">PostgreSQL</span>
+            <span class="tag">MongoDB</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tools -->
+      <div class="skill-section">
+        <div class="skill-label">Tools & Workflow</div>
+        <div class="tool-pills">
+          <div class="tool-pill"><div class="tool-dot"></div>VS Code</div>
+          <div class="tool-pill"><div class="tool-dot"></div>Git &amp; GitHub</div>
+          <div class="tool-pill"><div class="tool-dot"></div>JIRA · Confluence</div>
+          <div class="tool-pill"><div class="tool-dot"></div>Notion · ClickUp</div>
+          <div class="tool-pill"><div class="tool-dot"></div>Agile / Scrum</div>
+          <div class="tool-pill"><div class="tool-dot"></div>NPM Packages</div>
+        </div>
+      </div>
+
+      <!-- Education -->
+      <div class="skill-section">
+        <div class="skill-label">Education</div>
+        <div class="edu-item">
+          <div class="edu-degree">B.E — Computer Science</div>
+          <div class="edu-inst">TKSCT, Theni</div>
+          <div class="edu-year">2015</div>
+        </div>
+        <div class="edu-item">
+          <div class="edu-degree">12th Standard</div>
+          <div class="edu-inst">TMHNU MHSS, Theni</div>
+          <div class="edu-year">2011</div>
+        </div>
+        <div class="edu-item">
+          <div class="edu-degree">10th Standard</div>
+          <div class="edu-inst">TMHNU MHSS, Theni</div>
+          <div class="edu-year">2009</div>
+        </div>
+      </div>
+
+      <!-- Additional -->
+      <div class="skill-section">
+        <div class="skill-label">Also Known For</div>
+        <div class="tool-pills">
+          <div class="tool-pill"><div class="tool-dot"></div>Reusable component design</div>
+          <div class="tool-pill"><div class="tool-dot"></div>Cross-functional collaboration</div>
+          <div class="tool-pill"><div class="tool-dot"></div>Sprint planning &amp; estimation</div>
+          <div class="tool-pill"><div class="tool-dot"></div>Code review &amp; debugging</div>
+          <div class="tool-pill"><div class="tool-dot"></div>Self-directed learner</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
